@@ -2,14 +2,25 @@ from datetime import datetime
 
 from crewai import Crew, Process
 
-from src.agents import analyst, data_explorer, fin_expert, news_info_explorer
-from src.tasks import advise, analyse, get_company_financials, get_company_news
+from src.agents import(news_info_explorer,data_explorer,
+                        market_researcher,technical_analyst,
+                        fundamental_analyst,risk_analyst,
+                        strategy_expert,financial_expert,shareholding_agent)
+
+from src.tasks import (get_company_financials_task,get_company_news_task,
+                       market_research_task,technical_analysis_task,
+                       fundamental_analysis_task,risk_analysis_task,
+                       strategy_task,expert_advise_task, get_shareholding_pattern_task)
+
 from src.utils import timestamp
 
 # Define the crew with agents and tasks in sequential process
 crew = Crew(
-    agents=[data_explorer, news_info_explorer, analyst, fin_expert],
-    tasks=[get_company_financials, get_company_news, analyse, advise],
+    agents=[news_info_explorer,data_explorer,market_researcher,technical_analyst,
+            fundamental_analyst,risk_analyst,strategy_expert,financial_expert,shareholding_agent],
+
+    tasks=[get_company_financials_task,get_company_news_task,market_research_task,technical_analysis_task,
+            fundamental_analysis_task,risk_analysis_task, strategy_task,expert_advise_task, get_shareholding_pattern_task],
     verbose=True,
     Process=Process.sequential,
     step_callback=timestamp,

@@ -1,0 +1,14 @@
+duckduckgo-search
+crewai
+yfinance
+plotly
+pandas
+numpy
+python-dotenv
+langchain
+langchain>=0.1.0
+langchain-community
+scipy
+scikit-learn
+tensorflow
+google-generativeai
